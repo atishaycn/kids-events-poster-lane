@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Poster Lane</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/poster-lane.css" />
+  </head>
+  <body class="poster-page">
+    <main class="poster-shell">
+      <a class="page-back" href="https://github.com/atishaycn">Back to all concepts</a>
+
+      <section class="poster-hero">
+        <div class="poster-copy">
+          <span class="eyebrow">Concept 01 · Editorial poster</span>
+          <h1>Poster Lane</h1>
+          <p>
+            Weekend picks for kids around the neighborhood, laid out like a stack of event
+            posters instead of a standard listing grid.
+          </p>
+          <div class="poster-actions">
+            <a class="button-link" href="#featured">See featured event</a>
+            <a class="button-link secondary" href="#all-posters">Browse all listings</a>
+          </div>
+        </div>
+
+        <div class="poster-stage">
+          <div class="poster-stack" id="posterStack"></div>
+        </div>
+      </section>
+
+      <section class="featured-band" id="featured">
+        <div>
+          <span class="eyebrow">Top pick nearby</span>
+          <h2 id="featuredTitle"></h2>
+        </div>
+        <div class="featured-meta" id="featuredMeta"></div>
+      </section>
+
+      <section class="poster-layout" id="all-posters">
+        <div class="poster-column poster-column-main">
+          <article class="feature-poster">
+            <div class="feature-poster-media">
+              <div class="feature-shape shape-a"></div>
+              <div class="feature-shape shape-b"></div>
+              <div class="feature-shape shape-c"></div>
+            </div>
+            <div class="feature-poster-body">
+              <span class="eyebrow" id="featureCategory"></span>
+              <h3 id="featureHeadline"></h3>
+              <p id="featureNote"></p>
+              <div class="feature-grid" id="featureGrid"></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="poster-column poster-column-side">
+          <div class="strip-heading">
+            <span class="eyebrow">More this week</span>
+            <h3>Smaller posters</h3>
+          </div>
+          <div class="poster-strip" id="posterStrip"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="data/events.js"></script>
+    <script>
+      const events = window.kidsEvents.events;
+      const [featured, ...rest] = events;
+
+      document.getElementById("featuredTitle").textContent = featured.title;
+      document.getElementById("featuredMeta").innerHTML = `
+        <span>${featured.date}</span>
+        <span>${featured.time}</span>
+        <span>${featured.location}</span>
+        <span>${featured.price}</span>
+      `;
+
+      document.getElementById("featureCategory").textContent = featured.category;
+      document.getElementById("featureHeadline").textContent = featured.title;
+      document.getElementById("featureNote").textContent = featured.note;
+      document.getElementById("featureGrid").innerHTML = [
+        ["Age", featured.ageRange],
+        ["Neighborhood", featured.neighborhood],
+        ["Distance", featured.distance],
+        ["Availability", featured.spots],
+      ]
+        .map(
+          ([label, value]) => `
+            <div>
+              <span>${label}</span>
+              <strong>${value}</strong>
+            </div>
+          `
+        )
+        .join("");
+
+      document.getElementById("posterStack").innerHTML = events
+        .slice(0, 3)
+        .map(
+          (event, index) => `
+            <article class="stack-card stack-${index + 1}">
+              <span>${event.category}</span>
+              <strong>${event.title}</strong>
+              <p>${event.date} · ${event.time}</p>
+            </article>
+          `
+        )
+        .join("");
+
+      document.getElementById("posterStrip").innerHTML = rest
+        .map(
+          (event) => `
+            <article class="mini-poster-card">
+              <span class="eyebrow">${event.neighborhood}</span>
+              <h4>${event.title}</h4>
+              <p>${event.note}</p>
+              <footer>
+                <span>${event.date}</span>
+                <span>${event.price}</span>
+              </footer>
+            </article>
+          `
+        )
+        .join("");
+    </script>
+  </body>
+</html>
